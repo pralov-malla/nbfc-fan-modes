@@ -1,0 +1,44 @@
+#!/bin/sh
+# nbfc-fan-modes-helper — the only privileged part of NBFC Fan Modes.
+# Installed to /usr/local/libexec/ by install.sh and run through pkexec
+# (polkit action io.github.pralov-malla.nbfc-fan-modes).
+#
+# Accepts exactly one of:
+#   firmware      stop NBFC; the service's reset hands the fans back to the firmware
+#   auto          start NBFC with its temperature curve
+#   speed <N>     start NBFC with a fixed speed, N = 0..100 (percent)
+# Anything else is rejected.
+set -eu
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+
+die() { echo "nbfc-fan-modes-helper: $*" >&2; exit 2; }
+
+start_service() {
+    systemctl start nbfc_service
+}
+
+# nbfc's socket may need a moment after the service starts
+nbfc_retry() {
+    i=0
+    until nbfc "$@" >/dev/null 2>&1; do
+        i=$((i + 1)); [ "$i" -ge 20 ] && die "nbfc $* failed"
+        sleep 0.25
+    done
+}
+
+[ "$#" -ge 1 ] || die "usage: firmware | auto | speed <0-100>"
+case "$1" in
+    firmware)
+        [ "$#" -eq 1 ] || die "firmware takes no arguments"
+        systemctl stop nbfc_service ;;
+    auto)
+        [ "$#" -eq 1 ] || die "auto takes no arguments"
+        start_service; nbfc_retry set -a ;;
+    speed)
+        [ "$#" -eq 2 ] || die "usage: speed <0-100>"
+        case "$2" in ''|*[!0-9]*) die "speed must be an integer 0-100";; esac
+        [ "${#2}" -le 3 ] && [ "$2" -le 100 ] || die "speed must be 0-100"
+        start_service; nbfc_retry set -s "$2" ;;
+    *)
+        die "unknown command: $1" ;;
+esac

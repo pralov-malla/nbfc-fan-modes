@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>NBFC Fan Modes</vendor>
+  <vendor_url>https://github.com/pralov-malla/nbfc-fan-modes</vendor_url>
+  <action id="io.github.pralov-malla.nbfc-fan-modes">
+    <description>Change the laptop fan mode</description>
+    <message>Authentication is required to change the fan mode</message>
+    <defaults>
+      <!-- No password for the user sitting at the active local session;
+           remote or inactive sessions must authenticate as admin. -->
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/local/libexec/nbfc-fan-modes-helper</annotate>
+  </action>
+</policyconfig>

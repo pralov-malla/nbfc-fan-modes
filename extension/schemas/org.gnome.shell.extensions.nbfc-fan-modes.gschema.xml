@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.nbfc-fan-modes" path="/org/gnome/shell/extensions/nbfc-fan-modes/">
+    <key name="cycle-key" type="as">
+      <default>[]</default>
+      <summary>Hotkey that cycles fan modes</summary>
+      <description>Accelerator, e.g. ['XF86Launch1'] for the Acer NitroSense key after install.sh --acer-nitro-key. Empty: no hotkey.</description>
+    </key>
+    <key name="show-auto" type="b">
+      <default>true</default>
+      <summary>Offer the NBFC Auto mode</summary>
+      <description>Turn off on laptops where NBFC's curve is louder than the firmware (e.g. Acer Nitro AN515-54).</description>
+    </key>
+    <key name="boost-speed" type="i">
+      <range min="10" max="95"/>
+      <default>60</default>
+      <summary>Fan speed for Boost mode, in percent</summary>
+    </key>
+  </schema>
+</schemalist>

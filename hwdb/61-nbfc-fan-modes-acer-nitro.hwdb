@@ -1,0 +1,7 @@
+# NBFC Fan Modes (optional): make the Acer NitroSense key usable as a hotkey.
+# The key sends AT scancode 0xf5, which the kernel maps to KEY_PRESENTATION,
+# a key GNOME cannot bind. Remap it to KEY_PROG1 (keysym XF86Launch1).
+# Tested on Acer Nitro AN515-54. Other Nitro models may use another scancode:
+# check with `sudo evtest` (look for MSC_SCAN when pressing the key).
+evdev:atkbd:dmi:bvn*:bvr*:bd*:svnAcer*:pnNitro*:*
+ KEYBOARD_KEY_f5=prog1

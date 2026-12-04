@@ -1,0 +1,9 @@
+{
+  "uuid": "nbfc-fan-modes@pralov-malla.github.io",
+  "name": "NBFC Fan Modes",
+  "description": "Switch laptop fan modes from Quick Settings: Firmware, Auto, Boost and Max. Uses NBFC-Linux, so it works on the 300+ laptops NBFC supports. An optional hotkey cycles the modes with an on-screen popup.\n\nRequires nbfc-linux configured for your laptop and the small helper from the project page (sudo ./install.sh). Without them the menu explains what is missing.",
+  "shell-version": ["50"],
+  "url": "https://github.com/pralov-malla/nbfc-fan-modes",
+  "settings-schema": "org.gnome.shell.extensions.nbfc-fan-modes",
+  "version-name": "1.0"
+}
