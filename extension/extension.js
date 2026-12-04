@@ -233,18 +233,24 @@ export default class NbfcFanModesExtension extends Extension {
             : id === 'auto' ? ['auto']
                 : ['speed', String(m.speed)];
         let ok = false;
+        let reason = '';
         try {
-            ok = (await run(['pkexec', HELPER, ...args])).ok;
+            const res = await run(['pkexec', HELPER, ...args]);
+            ok = res.ok;
+            reason = res.err.trim().split('\n').pop() ?? '';
         } catch (e) {
-            console.error(`nbfc-fan-modes: helper failed: ${e}`);
+            reason = e.message;
         }
+        if (!ok)
+            console.error(`nbfc-fan-modes: ${HELPER} ${args.join(' ')} failed: ${reason}`);
         this._busy = false;
         if (this._destroyed)
             return;
         if (ok)
             this.mode = id;
         else
-            Main.notify('Fan mode change failed', `Could not switch to ${m.label}.`);
+            Main.notify('Fan mode change failed',
+                `Could not switch to ${m.label}.${reason ? `\n${reason}` : ''}`);
         this._render();
 
         if (this._timeoutId)
